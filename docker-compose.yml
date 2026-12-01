@@ -1,0 +1,28 @@
+# Base de datos del dashboard BI (Reto BI: del ETL al dashboard decisional)
+# Uso:  docker compose up -d db
+# Carga automática: database/datos.sql (tabla del ETL) y database/vistas.sql (vistas y función de decisión).
+# Los scripts de /docker-entrypoint-initdb.d solo se ejecutan la PRIMERA vez que se crea el volumen.
+# Para reiniciar desde cero:  docker compose down -v && docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    container_name: bi-libros-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-reto_etl}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD en el archivo .env}
+    ports:
+      - "${DB_PORT:-5434}:5432"   # 5434 para no chocar con otros Postgres (5432 y 5433)
+    volumes:
+      - bi_pgdata:/var/lib/postgresql/data
+      - ./database/datos.sql:/docker-entrypoint-initdb.d/01_datos.sql:ro
+      - ./database/vistas.sql:/docker-entrypoint-initdb.d/02_vistas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-reto_etl}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bi_pgdata:
