@@ -8,6 +8,9 @@ Aplicación web de inteligencia de negocios que convierte los datos del *Reto ET
 🎥 **Video de demostración:** PEGAR_AQUÍ_EL_ENLACE_DEL_VIDEO
 
 ![Dashboard](screenshots/01_dashboard.png)
+| ![Filtros](screenshots/02_filtros.png) | ![Comparación](screenshots/03_comparacion.png) |
+| ![Simulador](screenshots/04_simulador.png) | ![Ficha](screenshots/05_ficha_libro.png) |
+| ![Detalle](screenshots/06_tabla_detalle.png) | ![Sin resultados](screenshots/07_sin_resultados.png) |
 
 ## Problema, audiencia y objetivo de negocio
 
@@ -49,7 +52,7 @@ go run .                        # http://localhost:8081/api/health
 # 4) Frontend (otra terminal)
 cd frontend
 npm install
-npm run dev                     # http://localhost:5173
+npm run dev                     # http://localhost:5190
 ```
 
 ### Inicializar / reiniciar la base de datos
