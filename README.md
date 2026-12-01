@@ -5,7 +5,7 @@ Estudiante: Kerlly Belinda Mite Chalén
 
 Aplicación web de inteligencia de negocios que convierte los datos del *Reto ETL: dos fuentes, una decisión* en un dashboard interactivo para decidir **qué libros comprar primero** cuando el presupuesto es limitado.
 
-🎥 **Video de demostración:** PEGAR_AQUÍ_EL_ENLACE_DEL_VIDEO
+🎥 **Video de demostración:** https://youtu.be/F7D-D99_CDc
 
 ![Dashboard](screenshots/01_dashboard.png)
 | ![Filtros](screenshots/02_filtros.png) | ![Comparación](screenshots/03_comparacion.png) |
